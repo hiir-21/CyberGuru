@@ -1,12 +1,12 @@
-# 🔐 CyberGuru: All-in-One Security App
+# CyberGuru: All-in-One Security App
 
 A multilingual cybersecurity toolkit built with Streamlit.
 
 ## Features
-- 📘 **Cybersecurity Learning Center** — Tips, topic explainers, and quizzes
-- 📝 **User Registration** — Generates a PIN from your word (English/Hindi/Gujarati) via Devanagari transliteration
-- 🔓 **Login** — via TOTP OTP (Google Authenticator) or PIN
-- 🧠 **Forgot PIN** — Recover via security questions
+- **Cybersecurity Learning Center** — Tips, topic explainers, and quizzes
+- **User Registration** — Generates a PIN from your word (English/Hindi/Gujarati) via Devanagari transliteration
+- **Login** — via TOTP OTP (Google Authenticator) or PIN
+- **Forgot PIN** — Recover via security questions
 
 ## Run Locally
 
@@ -21,4 +21,4 @@ streamlit run app.py
 3. Connect your repo and set `app.py` as the main file
 4. Click **Deploy**
 
-> ⚠️ Note: User data is stored in `users.csv` on the server filesystem. On Streamlit Cloud, this resets on each reboot. For persistent storage, consider upgrading to a database like SQLite or Firebase.
+> Note: User data is stored in `users.csv` on the server filesystem. On Streamlit Cloud, this resets on each reboot. For persistent storage, consider upgrading to a database like SQLite or Firebase.
