@@ -217,7 +217,7 @@ def show_chatbot():
 # =========================================================
 # === MAIN UI ===
 # =========================================================
-st.title("🔐 CyberGuru: All-in-One Security App")
+st.title(" CyberGuru: All-in-One Security App")
 st.caption("A multilingual cybersecurity toolkit with 2FA, PIN generation & education.")
 
 st.divider()
