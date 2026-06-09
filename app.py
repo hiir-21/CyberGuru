@@ -185,7 +185,7 @@ def verify_emergency(user, q1, q2, q3):
     )
 
 def show_profile(user):
-    st.markdown("### 👤 User Profile")
+    st.markdown("###  User Profile")
     st.write(f"**Username:** {user['username']}")
     st.write(f"**Original Word:** {user['word']}")
     st.write(f"**Detected Language:** {user['lang']}")
@@ -206,7 +206,7 @@ def show_tips():
         "Back up your data regularly.",
         "Check account activity for breaches."
     ]
-    st.markdown("### 🛡️ Cybersecurity Tips")
+    st.markdown("###  Cybersecurity Tips")
     for i, tip in enumerate(tips, 1):
         st.markdown(f"{i}. {tip}")
 
@@ -225,15 +225,15 @@ st.divider()
 # =========================================================
 # === Cybersecurity Learning Center ===
 # =========================================================
-st.markdown("## 📘 Cybersecurity Learning Center")
+st.markdown("##  Cybersecurity Learning Center")
 
 cyber_option = st.selectbox("Select a section to explore:", [
-    "🔐 Cybersecurity Tips",
-    "📖 Learn About a Topic",
-    "📝 Take a Quiz"
+    " Cybersecurity Tips",
+    " Learn About a Topic",
+    " Take a Quiz"
 ])
 
-if cyber_option == "🔐 Cybersecurity Tips":
+if cyber_option == " Cybersecurity Tips":
     st.subheader("Top Cybersecurity Tips")
     tips = [
         "Use strong and unique passwords.",
@@ -248,18 +248,18 @@ if cyber_option == "🔐 Cybersecurity Tips":
     for i, tip in enumerate(tips, 1):
         st.markdown(f"{i}. {tip}")
 
-elif cyber_option == "📖 Learn About a Topic":
+elif cyber_option == " Learn About a Topic":
     topic = st.selectbox("Choose a topic", list(cyber_topics.keys()))
     if topic:
-        st.markdown(f"### 📘 {topic}")
+        st.markdown(f"###  {topic}")
         st.markdown(f"**What is it?** {cyber_topics[topic]['information']}")
         st.markdown(f"**If you're a victim:** {cyber_topics[topic]['help']}")
 
-elif cyber_option == "📝 Take a Quiz":
+elif cyber_option == " Take a Quiz":
     topic = st.selectbox("Choose a quiz topic", list(cyber_topics.keys()))
     if topic:
         q = cyber_topics[topic]["quiz"]
-        st.markdown(f"### 🧠 Quiz on {topic}")
+        st.markdown(f"###  Quiz on {topic}")
         st.write(q["question"])
         selected = st.radio("Choose your answer", q["options"], key=f"quiz_{topic}")
         if st.button("Submit Answer"):
@@ -274,7 +274,7 @@ st.divider()
 # =========================================================
 # === Register ===
 # =========================================================
-with st.expander("📝 Register"):
+with st.expander(" Register"):
     username = st.text_input("Username", key="reg_user")
     word = st.text_input("Enter a word (English / Gujarati / Hindi)", key="reg_word")
 
@@ -290,7 +290,7 @@ with st.expander("📝 Register"):
 
     if st.button("Register"):
         if not username or not word or not q1 or not q2 or not q3:
-            st.warning("⚠️ Please fill in all fields before registering.")
+            st.warning(" Please fill in all fields before registering.")
         elif user_exists(username):
             st.error("❌ Username already exists. Please choose a different one.")
         else:
@@ -312,14 +312,14 @@ with st.expander("📝 Register"):
                 'q1': q1, 'q2': q2, 'q3': q3
             })
 
-            st.success("🎉 Registered Successfully!")
-            st.write(f"🔢 **PIN:** `{pin}` — Strength: {pin_strength(pin)}")
+            st.success(" Registered Successfully!")
+            st.write(f" **PIN:** `{pin}` — Strength: {pin_strength(pin)}")
             st.image(generate_qr(secret, username), caption="📷 Scan this QR code in Google Authenticator")
 
 # =========================================================
 # === Login ===
 # =========================================================
-with st.expander("🔓 Login"):
+with st.expander(" Login"):
     login_user = st.text_input("Username", key="login_user")
     method = st.radio("Login method", ["OTP", "PIN"], horizontal=True)
 
@@ -354,7 +354,7 @@ with st.expander("🔓 Login"):
 # =========================================================
 # === Forgot PIN ===
 # =========================================================
-with st.expander("🧠 Forgot PIN"):
+with st.expander(" Forgot PIN"):
     f_user = st.text_input("Username", key="f_user")
     fq1 = st.text_input("Q1. Mother's maiden name?", key="f_q1")
     fq2 = st.text_input("Q2. First pet's name?", key="f_q2")
@@ -362,7 +362,7 @@ with st.expander("🧠 Forgot PIN"):
 
     if st.button("Recover PIN"):
         if not f_user:
-            st.warning("⚠️ Please enter your username.")
+            st.warning(" Please enter your username.")
         else:
             user = load_user(f_user)
             if user:
